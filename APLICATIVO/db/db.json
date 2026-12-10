@@ -1,0 +1,87 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Administrador",
+      "apellido": "Principal",
+      "tipoDocumento": "CC",
+      "numeroDocumento": "1000000001",
+      "correoElectronico": "admin@ridemotors.com",
+      "telefono": "3000000001",
+      "contrasena": "Admin12345",
+      "tipoUsuario": "Administrador",
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "Carlos",
+      "apellido": "Mecánico",
+      "tipoDocumento": "CC",
+      "numeroDocumento": "1000000002",
+      "correoElectronico": "mecanico@ridemotors.com",
+      "telefono": "3000000002",
+      "contrasena": "Mecanico123",
+      "tipoUsuario": "Mecánico",
+      "activo": true
+    },
+    {
+      "id": 3,
+      "nombre": "Miranda",
+      "apellido": "Zambrano",
+      "tipoDocumento": "TI",
+      "numeroDocumento": "12345678909",
+      "correoElectronico": "mirandamijares407@gmail.com",
+      "telefono": "3174000112",
+      "contrasena": "12345678",
+      "tipoUsuario": "Cliente",
+      "activo": true
+    }
+  ],
+  "vehiculos": [
+    {
+      "id": 1,
+      "placa": "ABC123",
+      "marca": "Yamaha",
+      "modelo": "FZ 2.0",
+      "año": 2023,
+      "tipo": "Moto",
+      "propietario": "Miranda Zambrano",
+      "documentoPropietario": "12345678909"
+    }
+  ],
+  "citas": [
+    {
+      "id": 1,
+      "cliente": "Miranda Zambrano",
+      "vehiculo": "ABC123 - Yamaha FZ 2.0",
+      "servicio": "Mantenimiento general",
+      "fecha": "2026-12-12",
+      "hora": "09:00",
+      "mecanico": "Carlos Mecánico",
+      "estado": "Confirmada"
+    }
+  ],
+  "servicios": [
+    {
+      "id": 1,
+      "nombre": "Mantenimiento general",
+      "descripcion": "Revisión y mantenimiento general de motocicleta",
+      "cliente": "Miranda Zambrano",
+      "vehiculo": "ABC123 - Yamaha FZ 2.0",
+      "mecanico": "Carlos Mecánico",
+      "fechaInicio": "2026-12-04",
+      "estado": "En proceso",
+      "valor": 150000
+    }
+  ],
+  "historial": [
+    {
+      "id": 1,
+      "cliente": "Miranda Zambrano",
+      "vehiculo": "ABC123 - Yamaha FZ 2.0",
+      "servicio": "Mantenimiento general",
+      "fecha": "2026-12-04",
+      "descripcion": "Registro de prueba para el historial del vehículo"
+    }
+  ]
+}

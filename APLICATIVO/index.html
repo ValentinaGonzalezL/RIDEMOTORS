@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172D46">
+
+    <title>Ride Motors | Gestión de Taller</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- INICIO DE SESIÓN Y REGISTRO -->
+
+    <section id="loginModal" class="login-screen">
+        <main class="login-main">
+            <section class="contenedor__todo">
+
+                <section class="caja__trasera">
+                    <article class="caja__trasera-login">
+                        <h3>¿Ya tienes una cuenta?</h3>
+                        <p>Inicia sesión para ingresar a Ride Motors.</p>
+                        <button type="button" data-action="go-login">Iniciar sesión</button>
+                    </article>
+
+                    <article class="caja__trasera-register">
+                        <h3>¿Aún no tienes una cuenta?</h3>
+                        <p>Regístrate y comienza a utilizar nuestros servicios.</p>
+                        <button type="button" data-action="go-register">Registrarme</button>
+                    </article>
+                </section>
+
+                <section class="contenedor__login-register">
+
+                    <form id="loginForm" class="formulario__login">
+                        <h2>Iniciar sesión</h2>
+
+                        <label for="loginName">Correo electrónico</label>
+                        <input type="email" id="loginName"
+                               placeholder="Ingresa tu correo"
+                               autocomplete="username" required>
+
+                        <label for="loginPassword">Contraseña</label>
+
+                        <section class="password-box">
+                            <input type="password" id="loginPassword"
+                                   placeholder="Ingresa tu contraseña"
+                                   autocomplete="current-password" required>
+
+                            <button type="button" id="showPassword"
+                                    class="password-toggle"
+                                    aria-label="Mostrar u ocultar contraseña">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </section>
+
+                        <a href="#" class="forgot-link" data-action="forgot-password">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+
+                        <button type="submit">Ingresar</button>
+                    </form>
+
+                    <form id="registerForm" class="formulario__register">
+                        <h2>Crear cuenta</h2>
+
+                        <fieldset class="fila-doble">
+                            <section>
+                                <label for="registerName">Nombres</label>
+                                <input type="text" id="registerName"
+                                       placeholder="Nombres" required>
+                            </section>
+
+                            <section>
+                                <label for="registerLastName">Apellidos</label>
+                                <input type="text" id="registerLastName"
+                                       placeholder="Apellidos" required>
+                            </section>
+                        </fieldset>
+
+                        <fieldset class="fila-doble">
+                            <section>
+                                <label for="registerDocumentType">Tipo de documento</label>
+                                <select id="registerDocumentType" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="CC">Cédula de ciudadanía</option>
+                                    <option value="CE">Cédula de extranjería</option>
+                                    <option value="TI">Tarjeta de identidad</option>
+                                    <option value="PPT">Permiso Por Protección Temporal</option>
+                                    <option value="Pasaporte">Pasaporte</option>
+                                </select>
+                            </section>
+
+                            <section>
+                                <label for="registerDocument">Número de documento</label>
+                                <input type="text" id="registerDocument"
+                                       placeholder="Número de documento" required>
+                            </section>
+                        </fieldset>
+
+                        <label for="registerEmail">Correo electrónico</label>
+                        <input type="email" id="registerEmail"
+                               placeholder="Correo electrónico" required>
+
+                        <label for="registerPhone">Teléfono</label>
+                        <input type="tel" id="registerPhone"
+                               placeholder="Número de teléfono" required>
+
+                        <label for="registerPassword">Contraseña</label>
+                        <input type="password" id="registerPassword"
+                               placeholder="Mínimo 8 caracteres" required>
+
+                        <label for="confirmPassword">Confirmar contraseña</label>
+                        <input type="password" id="confirmPassword"
+                               placeholder="Repite tu contraseña" required>
+
+                        <input type="hidden" id="registerRole" value="Cliente">
+
+<!-- ACEPTACIÓN DE LA POLÍTICA -->
+<section class="privacy-acceptance">
+
+    <label class="privacy-checkbox">
+        <input type="checkbox" id="acceptPrivacy" required>
+
+        <span>
+            He leído y acepto la
+            <button type="button" id="openPrivacyPolicy" class="privacy-link">
+                Política de confidencialidad, protección y tratamiento de datos personales
+            </button>
+            y los
+            <button type="button" id="openTerms" class="privacy-link">
+                Términos y Condiciones
+    </button>
+        </span>
+    </label>
+
+</section>
+
+<button type="submit">Crear cuenta</button>
+                    </form>
+
+                </section>
+            </section>
+        </main>
+    </section>
+
+    <!-- VENTANA DE TÉRMINOS Y CONDICIONES -->
+<dialog id="termsModal" class="privacy-modal">
+
+    <header class="privacy-modal-header">
+        <h2>Términos y Condiciones de Uso – Ride Motors</h2>
+
+        <button type="button" id="closeTerms"
+                aria-label="Cerrar términos y condiciones">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </header>
+
+    <section class="privacy-modal-content">
+
+        <h3>RIDE MOTORS</h3>
+
+        <h4>1. Aceptación de los términos</h4>
+        <p>
+            Al registrarse y utilizar la aplicación web Ride Motors, el usuario
+            (cliente, mecánico o administrador) acepta cumplir con los presentes
+            Términos y Condiciones. Si no está de acuerdo con alguna de estas
+            disposiciones, deberá abstenerse de utilizar la plataforma.
+        </p>
+
+        <h4>2. Objeto de la aplicación</h4>
+        <p>
+            Ride Motors es una plataforma digital diseñada para facilitar la
+            gestión de servicios de taller automotriz, permitiendo a los usuarios
+            registrar sus vehículos, agendar y consultar citas, hacer seguimiento
+            a reparaciones o mantenimientos, y visualizar su historial de atención.
+        </p>
+
+        <h4>3. Registro y seguridad de la cuenta</h4>
+        <p>
+            El usuario se compromete a proporcionar información veraz, actualizada
+            y completa al momento de crear su cuenta y registrar sus vehículos.
+            La contraseña de acceso es personal e intransferible, siendo el usuario
+            el único responsable de su confidencialidad.
+        </p>
+
+        <h4>4. Agendamiento de citas y servicios del taller</h4>
+        <p>
+            Las citas programadas a través de la aplicación están sujetas a la
+            disponibilidad operativa del taller. Los tiempos estimados de entrega
+            y presupuestos mostrados en la plataforma son de carácter informativo
+            y pueden variar previa notificación al cliente tras la revisión física
+            del vehículo.
+        </p>
+
+        <h4>5. Uso adecuado de la plataforma</h4>
+        <p>
+            Queda prohibido utilizar la aplicación para fines ilícitos, ingresar
+            datos falsos, intentar vulnerar la seguridad del sistema o realizar
+            acciones que afecten el normal funcionamiento de la plataforma.
+        </p>
+
+        <h4>6. Propiedad intelectual y derechos de autor</h4>
+        <p>
+            Todos los contenidos de la aplicación web Ride Motors, incluyendo
+            el código fuente, software, diseño gráfico, interfaces, logotipos,
+            textos, bases de datos y demás elementos visuales o funcionales,
+            están protegidos por la legislación colombiana vigente en materia
+            de derecho de autor y propiedad industrial (Ley 23 de 1982,
+            Ley 1915 de 2018 y Decisión Andina 351).
+        </p>
+
+        <p>
+            Los derechos patrimoniales sobre dichos contenidos pertenecen a
+            Héctor José Mijares Gonzales, propietario del establecimiento de
+            comercio Ride Motors. El uso de la aplicación no otorga a los usuarios
+            ningún derecho de propiedad ni licencia sobre el sistema. Queda
+            estrictamente prohibida la copia, reproducción, distribución,
+            modificación o ingeniería inversa total o parcial sin autorización
+            previa y por escrito de su titular.
+        </p>
+
+        <h4>7. Limitación de responsabilidad</h4>
+        <p>
+            Ride Motors procura mantener la plataforma disponible y libre de
+            errores, pero no garantiza la disponibilidad ininterrumpida del
+            servicio por fallos técnicos externos, mantenimiento del servidor
+            o problemas de conexión a internet del usuario.
+        </p>
+
+        <h4>8. Modificaciones y legislación aplicable</h4>
+        <p>
+            Ride Motors podrá actualizar estos Términos y Condiciones en
+            cualquier momento. El uso continuo de la aplicación implicará
+            la aceptación de dichos cambios. Estos términos se rigen por
+            las leyes de la República de Colombia.
+        </p>
+
+    </section>
+
+    <footer class="privacy-modal-footer">
+        <button type="button" id="acceptTermsClose">
+            Entendido
+        </button>
+    </footer>
+
+</dialog>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+
+    <section id="app-container" class="app-container" hidden>
+
+        <header class="main-header">
+
+            <section class="header-brand">
+               <figure class="logo-placeholder">
+    <img src="images/Logo_RideMotors.png" alt="Logo de Ride Motors">
+</figure>
+
+                <section class="brand-text">
+                    <h1>RIDE MOTORS</h1>
+                    <p>Gestión de taller</p>
+                </section>
+            </section>
+
+            <nav id="navigation" class="top-navigation"
+                 aria-label="Navegación principal">
+
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <i class="bi bi-house-door" aria-hidden="true"></i>
+                    <span>Inicio</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="appointments">
+                    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                    <span>Citas</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="users">
+                    <i class="bi bi-people" aria-hidden="true"></i>
+                    <span>Usuarios</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="customers">
+                    <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+                    <span>Clientes</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="vehicles">
+                    <i class="bi bi-bicycle" aria-hidden="true"></i>
+                    <span>Vehículos</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="services">
+                    <i class="bi bi-tools" aria-hidden="true"></i>
+                    <span>Servicios</span>
+                </a>
+
+                <a href="#" class="nav-link" data-page="history">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+                    <span>Reportes</span>
+                </a>
+            </nav>
+
+            <section class="header-actions" aria-label="Opciones de usuario">
+
+                <button type="button" id="accessibilityToggle"
+                        class="icon-button"
+                        aria-label="Opciones de accesibilidad"
+                        aria-controls="accessibilityPanel"
+                        aria-expanded="false">
+                    <i class="bi bi-universal-access" aria-hidden="true"></i>
+                </button>
+
+                <!-- BOTÓN CONÓCENOS: EXCLUSIVO PARA CLIENTES -->
+                <button type="button" id="aboutButton"
+                        class="icon-button about-button"
+                        aria-label="Conócenos"
+                        hidden>
+                    <i class="bi bi-info-circle" aria-hidden="true"></i>
+                    <span>CONÓCENOS</span>
+                </button>
+
+                <button type="button" id="themeToggle"
+                        class="icon-button"
+                        aria-label="Cambiar tema">
+                    <i class="bi bi-moon" aria-hidden="true"></i>
+                </button>
+
+                <section class="header-user">
+                    <span id="topAvatar" class="user-avatar">RM</span>
+
+                    <section class="header-user-info">
+                        <strong id="topName">Usuario</strong>
+                        <small id="profileRole">Rol</small>
+                    </section>
+                </section>
+
+                <button type="button" id="logoutBtn"
+                        class="logout-button"
+                        aria-label="Cerrar sesión">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                </button>
+
+                <button type="button" id="menuToggle" hidden></button>
+            </section>
+        </header>
+
+
+        <!-- ACCESIBILIDAD -->
+
+        <aside id="accessibilityPanel"
+              class="accessibility-panel"
+              aria-label="Opciones de accesibilidad"
+              hidden>
+
+            <h2>Accesibilidad</h2>
+
+            <section class="accessibility-controls">
+                <button type="button" id="increaseFont">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    Aumentar letra
+                </button>
+
+                <button type="button" id="decreaseFont">
+                    <i class="bi bi-dash-lg" aria-hidden="true"></i>
+                    Disminuir letra
+                </button>
+
+                <button type="button" id="resetFont">
+                    <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                    Restablecer letra
+                </button>
+
+                <button type="button" id="contrastToggle">
+                    <i class="bi bi-circle-half" aria-hidden="true"></i>
+                    Alto contraste
+                </button>
+
+                <button type="button" id="motionToggle">
+                    <i class="bi bi-universal-access" aria-hidden="true"></i>
+                    Reducir animaciones
+                </button>
+            </section>
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main class="main-content">
+
+            <section class="page-content">
+
+                <!-- INICIO -->
+
+                <section id="dashboardContent">
+
+                    <header class="welcome-section">
+                        <section>
+                            <span class="welcome-tag">BIENVENIDO A RIDE MOTORS</span>
+                            <h2 id="welcomeTitle">¡Bienvenido!</h2>
+                            <p id="welcomeSubtitle">
+                                Gestiona tus servicios y mantente al día con Ride Motors.
+                            </p>
+                        </section>
+
+                        <time id="todayDate" class="date-display"></time>
+                    </header>
+
+
+                    <!-- PRÓXIMA CITA Y SEGUIMIENTO -->
+
+                    <section id="dashboardExtras" class="dashboard-extras">
+
+                        <article class="dashboard-feature appointment-feature">
+                            <header class="feature-header">
+                                <span class="feature-icon appointment-icon">
+                                    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                                </span>
+                                <span class="feature-label">ORGANIZA TU TIEMPO</span>
+                            </header>
+
+                            <h3>Próxima cita</h3>
+
+                            <section id="nextAppointmentInfo" class="feature-information">
+                                <p>Consultando tus próximas citas...</p>
+                            </section>
+                        </article>
+
+                        <article class="dashboard-feature tracking-feature">
+                            <header class="feature-header">
+                                <span class="feature-icon tracking-icon">
+                                    <i class="bi bi-tools" aria-hidden="true"></i>
+                                </span>
+                                <span class="feature-label">ESTADO DEL SERVICIO</span>
+                            </header>
+
+                            <h3>Seguimiento de tu vehículo</h3>
+
+                            <section id="vehicleTrackingInfo" class="feature-information">
+                                <p>Consultando el estado de tu vehículo...</p>
+                            </section>
+                        </article>
+
+                    </section>
+
+
+                    <!-- MÓDULOS PRINCIPALES -->
+
+                    <section class="modules-section">
+
+                        <header class="modules-heading">
+                            <span class="welcome-tag">EXPLORA LA PLATAFORMA</span>
+                            <h2>¿Qué deseas gestionar?</h2>
+                            <p>Selecciona uno de los módulos para continuar.</p>
+                        </header>
+
+                        <nav id="moduleCards" class="module-cards"
+                             aria-label="Módulos principales">
+
+                            <button type="button" class="module-card" data-page="appointments">
+                                <span class="module-circle">
+                                    <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                                </span>
+                                <strong>Citas</strong>
+                                <small>Programa y consulta citas</small>
+                            </button>
+
+                            <button type="button" class="module-card" data-page="users">
+                                <span class="module-circle">
+                                    <i class="bi bi-people" aria-hidden="true"></i>
+                                </span>
+                                <strong>Usuarios</strong>
+                                <small>Gestiona las cuentas</small>
+                            </button>
+
+                            <button type="button" class="module-card" data-page="customers">
+                                <span class="module-circle">
+                                    <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+                                </span>
+                                <strong>Clientes</strong>
+                                <small>Consulta los clientes</small>
+                            </button>
+
+                            <button type="button" class="module-card" data-page="vehicles">
+                                <span class="module-circle">
+                                    <i class="bi bi-bicycle" aria-hidden="true"></i>
+                                </span>
+                                <strong>Vehículos</strong>
+                                <small>Administra los vehículos</small>
+                            </button>
+
+                            <button type="button" class="module-card" data-page="services">
+                                <span class="module-circle">
+                                    <i class="bi bi-tools" aria-hidden="true"></i>
+                                </span>
+                                <strong>Servicios</strong>
+                                <small>Consulta los servicios</small>
+                            </button>
+
+                            <button type="button" class="module-card" data-page="history">
+                                <span class="module-circle">
+                                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+                                </span>
+                                <strong>Historial</strong>
+                                <small>Consulta los procesos realizados</small>
+                            </button>
+
+                        </nav>
+                    </section>
+
+
+                    <!-- ESTADÍSTICAS -->
+
+                    <section id="statsGrid" class="stats-grid"
+                             aria-label="Resumen de información">
+                    </section>
+
+
+                    <!-- CITAS RECIENTES -->
+
+                    <section class="content-card">
+
+                        <header class="section-heading">
+                            <section>
+                                <h2 id="tableTitle">Citas recientes</h2>
+                                <p>Resumen de las últimas citas registradas.</p>
+                            </section>
+
+                            <button type="button" class="btn btn-main"
+                                    data-action="new-appointment">
+                                <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                                Nueva cita
+                            </button>
+                        </header>
+
+                        <table class="table">
+                            <thead id="appointmentsHead"></thead>
+                            <tbody id="appointmentsBody"></tbody>
+                        </table>
+                    </section>
+
+
+                    <!-- ACTIVIDAD RECIENTE -->
+
+                    <section class="content-card">
+                        <header class="section-heading">
+                            <h2>Actividad reciente</h2>
+                        </header>
+
+                        <section id="activityList"></section>
+                    </section>
+
+                </section>
+
+
+                <!-- PÁGINA INDEPENDIENTE CONÓCENOS -->
+
+                <section id="aboutContent" class="d-none"
+                         aria-label="Conócenos">
+
+                    <header class="welcome-section">
+                        <section>
+                            <span class="welcome-tag">RIDE MOTORS</span>
+                            <h2>Conócenos</h2>
+                            <p>Tu vehículo, en las mejores manos.</p>
+                        </section>
+
+                        <button type="button" id="backFromAbout"
+                                class="btn btn-main">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                            Volver al inicio
+                        </button>
+                    </header>
+
+                    <!-- VIDEO COMERCIAL -->
+
+                    <section id="clientWelcomeVideo"
+                             class="client-video-section">
+
+                        <header class="video-heading">
+                            <span class="welcome-tag">CONOCE RIDE MOTORS</span>
+                            <h2>Tu vehículo, en las mejores manos</h2>
+                            <p>Experiencia, compromiso y calidad para tu vehículo.</p>
+                        </header>
+
+                        <button type="button" class="video-cover"
+                                id="openWelcomeVideo"
+                                aria-label="Reproducir comercial de Ride Motors">
+
+                            <span class="video-play-button">
+                                <i class="bi bi-play-fill"></i>
+                            </span>
+
+                            <span class="video-cover-text">
+                                Ver nuestro comercial
+                            </span>
+                        </button>
+                    </section>
+
+                    <!-- VENTANA DEL COMERCIAL -->
+
+                    <dialog id="welcomeVideoModal" class="video-modal">
+
+                        <header class="video-modal-header">
+                            <h2>Ride Motors</h2>
+
+                            <button type="button" id="closeWelcomeVideo"
+                                    aria-label="Cerrar video">
+                                <i class="bi bi-x-lg"></i>
+                            </button>
+                        </header>
+
+                        <video id="welcomeVideo" controls playsinline>
+                            <source src="videos/intro.mp4" type="video/mp4">
+                            Tu navegador no puede reproducir este video.
+                        </video>
+                    </dialog>
+
+
+                    <!-- INFORMACIÓN DEL TALLER -->
+
+                    <section id="workshopInformation" class="workshop-information">
+
+                        <header class="workshop-heading">
+                            <span class="welcome-tag">CONÓCENOS</span>
+                            <h2>Información del taller</h2>
+                            <p>En Ride Motors trabajamos con experiencia, compromiso y calidad.</p>
+                        </header>
+
+                        <section class="workshop-details">
+
+                            <article class="workshop-item">
+                                <span class="workshop-icon">
+                                    <i class="bi bi-clock" aria-hidden="true"></i>
+                                </span>
+
+                                <section>
+                                    <h3>Horarios de atención</h3>
+                                    <p><strong>Lunes a viernes:</strong> 7:00 a. m. – 8:00 p. m.</p>
+                                    <p><strong>Sábados y domingos:</strong> 9:00 a. m. – 6:00 p. m.</p>
+                                </section>
+                            </article>
+
+                            <article class="workshop-item">
+                                <span class="workshop-icon">
+                                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                                </span>
+
+                                <section>
+                                    <h3>Ubicación</h3>
+                                    <p>Carrera 93 B #49 - 12 Sur</p>
+                                    <p>Bosa Porvenir, Bogotá.</p>
+                                </section>
+                            </article>
+
+                            <article class="workshop-item">
+                                <span class="workshop-icon">
+                                    <i class="bi bi-telephone" aria-hidden="true"></i>
+                                </span>
+
+                                <section>
+                                    <h3>Contáctanos</h3>
+
+                                    <p>
+                                        <strong>Teléfono:</strong><br>
+                                        +57 313 358 4339
+                                    </p>
+
+                                    <p>
+                                        <strong>Correo electrónico:</strong><br>
+                                        <a href="mailto:hectorjosemijares@gmail.com"
+                                           class="workshop-email">
+                                            hectorjosemijares@gmail.com
+                                        </a>
+                                    </p>
+
+                                    <a href="https://wa.me/573133584339"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="workshop-contact">
+                                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                                        Contactar por WhatsApp
+                                    </a>
+                                </section>
+                            </article>
+                        </section>
+
+                        <article class="owner-profile">
+
+                            <figure class="owner-photo">
+                                <img src="images/dueno-ridemotors.jpeg"
+                                     alt="Fotografía de Héctor José Mijares González">
+                            </figure>
+
+                            <section class="owner-information">
+                                <span class="owner-label">NUESTRO ESPECIALISTA</span>
+                                <h3>Héctor José Mijares González</h3>
+                                <p class="owner-position">Propietario de Ride Motors</p>
+
+                                <p class="owner-description">
+                                    Cuenta con 20 años de experiencia en el sector automotriz.
+                                    Tiene conocimientos en mecánica de diferentes tipos de vehículos,
+                                    con especial dedicación a las motos. Se destaca por su habilidad
+                                    en el diagnóstico, mantenimiento y reparación, así como por su
+                                    compromiso y calidad en cada trabajo.
+                                </p>
+                            </section>
+                        </article>
+                    </section>
+
+
+                    <!-- PREGUNTAS FRECUENTES -->
+
+                    <section class="faq-section" id="preguntasFrecuentes">
+
+                        <header class="faq-header">
+                            <span class="faq-subtitle">RIDE MOTORS · ATENCIÓN AL CLIENTE</span>
+                            <h2>Preguntas frecuentes</h2>
+                            <p>
+                                Resolvemos tus dudas para que tengas toda la información
+                                que necesitas sobre nuestros servicios.
+                            </p>
+                        </header>
+
+                        <section class="faq-grid">
+
+                            <article class="faq-item">
+                                <details>
+                                    <summary>
+                                        <span class="faq-number">01</span>
+                                        <span>¿Cómo puedo agendar una cita?</span>
+                                        <i class="bi bi-plus-lg"></i>
+                                    </summary>
+                                    <p>
+                                        Ingresa al módulo Citas, consulta la disponibilidad
+                                        y solicita una nueva cita para tu vehículo.
+                                    </p>
+                                </details>
+                            </article>
+
+                            <article class="faq-item">
+                                <details>
+                                    <summary>
+                                        <span class="faq-number">02</span>
+                                        <span>¿Qué servicios ofrece Ride Motors?</span>
+                                        <i class="bi bi-plus-lg"></i>
+                                    </summary>
+                                    <p>
+                                        Ofrecemos servicios de diagnóstico, mantenimiento
+                                        y reparación para diferentes tipos de vehículos.
+                                    </p>
+                                </details>
+                            </article>
+
+                            <article class="faq-item">
+                                <details>
+                                    <summary>
+                                        <span class="faq-number">03</span>
+                                        <span>¿Cómo puedo conocer el estado de mi vehículo?</span>
+                                        <i class="bi bi-plus-lg"></i>
+                                    </summary>
+                                    <p>
+                                        Desde tu cuenta de cliente puedes consultar el apartado
+                                        Seguimiento de tu vehículo para conocer su estado.
+                                    </p>
+                                </details>
+                            </article>
+
+                            <article class="faq-item">
+                                <details>
+                                    <summary>
+                                        <span class="faq-number">04</span>
+                                        <span>¿Cuánto tiempo tarda un servicio?</span>
+                                        <i class="bi bi-plus-lg"></i>
+                                    </summary>
+                                    <p>
+                                        El tiempo depende del tipo de servicio y de las
+                                        condiciones del vehículo. El taller te informará
+                                        el tiempo estimado.
+                                    </p>
+                                </details>
+                            </article>
+
+                            <article class="faq-item">
+                                <details>
+                                    <summary>
+                                        <span class="faq-number">05</span>
+                                        <span>¿Puedo consultar mis citas anteriores?</span>
+                                        <i class="bi bi-plus-lg"></i>
+                                    </summary>
+                                    <p>
+                                        Sí, puedes consultar tus citas anteriores
+                                        desde el módulo Citas de tu cuenta.
+                                    </p>
+                                </details>
+                            </article>
+
+                            <article class="faq-item">
+                                <details>
+                                    <summary>
+                                        <span class="faq-number">06</span>
+                                        <span>¿Cómo puedo contactar al taller?</span>
+                                        <i class="bi bi-plus-lg"></i>
+                                    </summary>
+                                    <p>
+                                        Puedes comunicarte por WhatsApp al
+                                        +57 313 358 4339 o escribir al correo
+                                        hectorjosemijares@gmail.com.
+                                    </p>
+                                </details>
+                            </article>
+                        </section>
+
+                        <footer class="faq-footer">
+                            <span>¿Necesitas más información?</span>
+                            <a href="https://wa.me/573133584339"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                <i class="bi bi-whatsapp"></i>
+                                Contactar con Ride Motors
+                            </a>
+                        </footer>
+                    </section>
+
+                </section>
+
+
+                <!-- MÓDULOS INTERNOS -->
+
+                <section id="moduleContent" class="d-none"
+                         aria-live="polite">
+                </section>
+
+            </section>
+                </main>
+        <footer>
+            &copy; 2026 Ride Motors. Todos los derechos reservados.
+        </footer>
+    </section>
+
+    <!-- VENTANA DE LA POLÍTICA DE DATOS -->
+<dialog id="privacyPolicyModal" class="privacy-modal">
+
+    <header class="privacy-modal-header">
+        <h2>Política de confidencialidad, protección y tratamiento de datos personales</h2>
+
+        <button type="button" id="closePrivacyPolicy"
+                aria-label="Cerrar política">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </header>
+
+    <section class="privacy-modal-content">
+
+        <h3>RIDE MOTORS</h3>
+
+        <p>
+            La presente política está dirigida a los clientes, usuarios,
+            mecánicos, administradores y demás personas cuyos datos personales
+            sean registrados en la aplicación Ride Motors.
+        </p>
+
+        <p>
+            Ride Motors establece esta política con el propósito de orientar
+            el manejo responsable de la información personal, de conformidad
+            con la Ley 1581 de 2012 y sus disposiciones reglamentarias.
+        </p>
+
+        <h4>¿Cuál es la finalidad del tratamiento de los datos?</h4>
+
+        <p>Los datos personales serán utilizados para apoyar el funcionamiento
+        de Ride Motors y la gestión de los servicios del taller automotriz:</p>
+
+        <ul>
+            <li>Registrar y administrar la información de clientes y usuarios.</li>
+            <li>Gestionar los datos de los vehículos.</li>
+            <li>Programar y consultar citas.</li>
+            <li>Realizar seguimiento a los servicios solicitados.</li>
+            <li>Conservar el historial de atención.</li>
+            <li>Mantener comunicación sobre citas y servicios.</li>
+            <li>Administrar las cuentas de administradores y mecánicos.</li>
+        </ul>
+
+        <h4>¿Cuáles son los derechos del titular?</h4>
+
+        <ul>
+            <li>Conocer, actualizar y rectificar sus datos personales.</li>
+            <li>Solicitar información sobre el uso de sus datos.</li>
+            <li>Solicitar prueba de la autorización otorgada.</li>
+            <li>Presentar consultas o reclamos.</li>
+            <li>Revocar la autorización y solicitar la supresión de sus datos cuando proceda.</li>
+            <li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li>
+        </ul>
+
+        <h4>¿Cómo se reúne la información?</h4>
+
+        <p>
+            Ride Motors recopila la información personal que los usuarios
+            proporcionan directamente mediante los formularios y registros
+            de la aplicación, así como los datos necesarios para gestionar
+            las actividades del taller.
+        </p>
+
+        <h4>¿Cómo se utiliza y protege la información?</h4>
+
+        <p>
+            La información será utilizada para las finalidades relacionadas
+            con la gestión de clientes, vehículos, citas, servicios y demás
+            actividades propias de Ride Motors. Se promoverá su manejo
+            confidencial y se procurará evitar su divulgación o uso
+            por personas no autorizadas.
+        </p>
+
+        <h4>¿Quién tiene acceso a la información?</h4>
+
+        <p>
+            El acceso estará relacionado con las funciones y responsabilidades
+            de cada usuario dentro de la aplicación. La información no deberá
+            compartirse con terceros sin autorización del titular, salvo
+            los casos permitidos por la ley.
+        </p>
+
+        <h4>¿Cómo puede realizar consultas o reclamos?</h4>
+
+        <p>Los titulares podrán comunicarse mediante los siguientes canales:</p>
+
+        <ul>
+            <li><strong>Correo:</strong> hectorjosemijares@gmail.com</li>
+            <li><strong>Dirección:</strong> Carrera 93 B #49-12 Sur, Bosa Porvenir, Bogotá.</li>
+            <li><strong>Teléfono:</strong> +57 313 358 4339</li>
+        </ul>
+
+        <h4>Responsable del tratamiento de los datos personales</h4>
+
+        <ul>
+            <li><strong>Nombre:</strong> Héctor José Mijares Gonzales.</li>
+            <li><strong>Dirección:</strong> Carrera 93 B #49-12 Sur, Bosa Porvenir, Bogotá.</li>
+            <li><strong>Correo:</strong> hectorjosemijares@gmail.com</li>
+            <li><strong>Teléfono:</strong> +57 313 358 4339</li>
+        </ul>
+
+        <h4>Modificaciones de la política</h4>
+
+        <p>
+            Ride Motors podrá actualizar esta política cuando existan cambios
+            en el funcionamiento de la aplicación, en las finalidades del
+            tratamiento o en las disposiciones legales aplicables.
+        </p>
+
+        <h4>Vigencia</h4>
+
+        <p>
+            La presente política entrará en vigencia a partir de su publicación
+            y permanecerá vigente mientras se realice el tratamiento de datos
+            personales mediante Ride Motors.
+        </p>
+
+    </section>
+
+    <footer class="privacy-modal-footer">
+        <button type="button" id="acceptPrivacyClose">
+            Entendido
+        </button>
+    </footer>
+
+</dialog>
+
+    <output id="toast" class="toast-message"
+            aria-live="polite"></output>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+</html>
